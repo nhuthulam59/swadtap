@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="স্বাদট্যাপ (SWADTAP) — ঢাকার প্রিয় খাবার এখন এক ট্যাপেই। বিরিয়ানি, কাচ্চি, পিৎজা, বার্গার ও আরও অনেক কিছু অর্ডার করুন অনলাইনে।" />
+<link rel="icon" href="data:," />
+<title>স্বাদট্যাপ — SWADTAP | Order Food Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,600;1,700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --cream:#FFF9EE; --paper:#FFFDF8; --card:#FFFFFF;
+  --maroon:#7A1C1C; --maroon-d:#5C1111; --maroon-bright:#9E2B25;
+  --gold:#C78F1B; --gold-2:#E3AC3A; --gold-soft:#F7E7C3;
+  --ink:#2E2015; --muted:#7C6B57; --line:#F0DFC2;
+  --green:#2E7D4F; --shadow:0 10px 30px rgba(94,40,10,.10);
+  --shadow-lg:0 24px 60px rgba(94,40,10,.18);
+  --r-lg:22px; --r-md:16px; --r-sm:12px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;min-height:2.25rem}
+a{color:inherit}
+h1,h2,h3,.serif{font-family:"Playfair Display","Hind Siliguri",serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 36px}
+.sec-label{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+.sec-label::before,.sec-label::after{content:"";height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--gold));display:inline-block}
+.sec-label::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.6rem);margin:.35em 0 .3em;font-weight:800}
+.sec-head p{color:var(--muted);margin:0}
+.btn{display:inline-flex;align-items:center;gap:9px;border:none;border-radius:999px;padding:12px 26px;font-weight:700;font-size:1rem;text-decoration:none;transition:transform .15s ease,background .15s ease,box-shadow .15s ease;min-height:3rem}
+.btn:active{transform:scale(.97)}
+.btn-maroon{background:var(--maroon);color:#FFF6E8;box-shadow:0 10px 22px rgba(122,28,28,.28)}
+.btn-maroon:hover{background:var(--maroon-d)}
+.btn-outline{background:transparent;color:var(--maroon);border:1.5px solid var(--maroon)}
+.btn-outline:hover{background:#FBEEDD}
+.btn-gold{background:var(--gold-2);color:#3A2703}
+.btn-gold:hover{background:var(--gold)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* ---------- Header ---------- */
+header.site{position:sticky;top:0;z-index:60;background:rgba(255,249,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:18px;padding:10px 0}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none}
+.logo-mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,var(--maroon),var(--maroon-d));display:grid;place-items:center;color:var(--gold-2);box-shadow:0 8px 18px rgba(122,28,28,.3)}
+.logo-mark svg{width:27px;height:27px}
+.logo-text{line-height:1.05}
+.logo-text .en{font-family:"Playfair Display",serif;font-weight:800;font-size:1.32rem;letter-spacing:.04em;color:var(--maroon-d)}
+.logo-text .en span{color:var(--gold)}
+.logo-text .bn{font-size:.82rem;color:var(--muted);font-weight:600}
+nav.main{display:flex;gap:4px;margin:0 auto}
+nav.main a{text-decoration:none;font-weight:600;padding:9px 15px;border-radius:999px;color:var(--ink)}
+nav.main a:hover{background:#FBEEDD}
+nav.main a.active{background:var(--maroon);color:#FFF6E8}
+.header-actions{display:flex;align-items:center;gap:8px;flex:none}
+.icon-btn{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;color:var(--ink)}
+.icon-btn svg{width:20px;height:20px}
+.cart-count{position:absolute;top:-4px;right:-4px;background:var(--maroon-bright);color:#fff;font-size:.68rem;font-weight:700;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--cream)}
+.cart-count[hidden]{display:none}
+.header-order{padding:10px 22px;min-height:2.75rem}
+.burger-btn{display:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:56px 0 72px;background:radial-gradient(900px 480px at 88% 8%,#FBEFD2 0%,transparent 60%),var(--cream)}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:48px;align-items:center}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;background:#FBEEDD;border:1px solid var(--line);color:var(--maroon);font-weight:700;font-size:.86rem;padding:7px 16px;border-radius:999px}
+.hero-pill svg{width:15px;height:15px;color:var(--gold)}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.3rem);line-height:1.06;margin:20px 0 8px;font-weight:800}
+.hero h1 .gold{color:var(--gold);font-style:italic}
+.hero .bn-line{font-size:1.22rem;font-weight:600;color:var(--maroon)}
+.hero p.lead{color:var(--muted);max-width:46ch;margin:10px 0 26px;font-size:1.05rem}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.trust-row{display:flex;gap:0;margin-top:38px;flex-wrap:wrap}
+.trust{display:flex;gap:11px;align-items:center;padding:4px 22px 4px 0;margin-right:22px;border-right:1px solid var(--line)}
+.trust:last-child{border-right:none;margin-right:0;padding-right:0}
+.trust .t-ic{width:42px;height:42px;border-radius:12px;background:#FBEEDD;display:grid;place-items:center;color:var(--gold);flex:none}
+.trust .t-ic svg{width:22px;height:22px}
+.trust b{display:block;font-size:.95rem;line-height:1.2}
+.trust span{font-size:.82rem;color:var(--muted)}
+.hero-media{position:relative}
+.hero-media .frame{border-radius:28px;overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:4/3.1}
+.hero-media .frame img{width:100%;height:100%;object-fit:cover}
+.off-seal{position:absolute;top:-24px;right:-8px;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#A8322B,var(--maroon-d));color:#FFF3DC;display:grid;place-items:center;text-align:center;transform:rotate(10deg);box-shadow:0 14px 30px rgba(92,17,17,.4);border:3px dashed rgba(255,220,150,.65);outline:6px solid var(--maroon)}
+.off-seal b{font-size:1.55rem;line-height:1;font-family:"Playfair Display",serif}
+.off-seal span{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.rate-card{position:absolute;left:-16px;bottom:26px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:12px 18px;display:flex;gap:12px;align-items:center}
+.rate-card .stars{color:var(--gold-2);font-size:.95rem;letter-spacing:2px}
+.rate-card b{font-size:1.05rem}
+.rate-card span{display:block;font-size:.8rem;color:var(--muted)}
+
+/* ---------- Strip ---------- */
+.strip{background:var(--maroon);color:#FFE9C9}
+.strip-in{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;padding:13px 0;font-weight:600;font-size:.95rem}
+.strip-in span{display:inline-flex;gap:8px;align-items:center}
+.strip-in svg{width:17px;height:17px;color:var(--gold-2)}
+
+/* ---------- Categories ---------- */
+.cat-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:16px}
+.cat-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 10px 16px;text-align:center;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;width:100%;font-family:inherit}
+.cat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--gold-2)}
+.cat-card.selected{border-color:var(--maroon);box-shadow:0 0 0 2px var(--maroon) inset}
+.cat-card img{width:100%;aspect-ratio:1.25;border-radius:14px;object-fit:cover;margin-bottom:11px}
+.cat-card b{font-size:.95rem;line-height:1.25;display:block}
+.cat-card span{font-size:.8rem;color:var(--muted)}
+
+/* ---------- Dish cards ---------- */
+.pop-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease}
+.dish:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.dish .ph{position:relative}
+.dish .ph img{width:100%;aspect-ratio:1.35;object-fit:cover}
+.badge{position:absolute;top:10px;left:10px;background:var(--gold-2);color:#3A2703;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.badge.hot{background:var(--maroon-bright);color:#FFE9C9}
+.dish .fav{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,253,248,.92);display:grid;place-items:center;color:var(--maroon)}
+.dish .fav svg{width:17px;height:17px}
+.dish .fav.on{background:var(--maroon);color:#FFD9D0}
+.dish .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
+.dish h3{margin:0;font-size:1.06rem;font-family:"Hind Siliguri",sans-serif;font-weight:700}
+.dish .bn-name{color:var(--gold);font-weight:600;font-size:.86rem;margin-top:-4px}
+.dish .desc{color:var(--muted);font-size:.87rem;margin:0;flex:1}
+.dish .meta{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted)}
+.dish .meta .star{color:var(--gold-2)}
+.dish .foot{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
+.price{font-weight:700;font-size:1.18rem;color:var(--maroon-d)}
+.price small{font-size:.8rem;color:var(--muted);font-weight:500;text-decoration:line-through;margin-right:6px}
+.add-btn{background:var(--maroon);color:#FFF6E8;border:none;border-radius:999px;padding:9px 18px;font-weight:700;display:inline-flex;gap:6px;align-items:center;min-height:2.5rem}
+.add-btn:hover{background:var(--maroon-d)}
+.add-btn svg{width:15px;height:15px}
+.stepper{display:inline-flex;align-items:center;gap:2px;background:#FBEEDD;border-radius:999px;padding:3px}
+.stepper button{width:34px;height:34px;border-radius:50%;border:none;background:var(--maroon);color:#fff;font-size:1.05rem;display:grid;place-items:center;min-height:34px}
+.stepper .qty{min-width:30px;text-align:center;font-weight:700}
+
+/* ---------- Offer + About ---------- */
+.split{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:stretch}
+.offer-banner{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(120deg,#5C1111,#9E2B25 70%);color:#FFF3DC;padding:36px;display:flex;flex-direction:column;justify-content:center;min-height:280px}
+.offer-banner::after{content:"";position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:300px;height:300px;border-radius:50%;background:url('assets/pizza.jpg') center/cover;box-shadow:0 20px 44px rgba(0,0,0,.35);border:8px solid rgba(255,220,150,.25)}
+.offer-banner .tag{display:inline-flex;background:var(--gold-2);color:#3A2703;font-weight:700;font-size:.8rem;padding:5px 14px;border-radius:999px;width:max-content}
+.offer-banner h3{font-size:clamp(1.7rem,3vw,2.4rem);margin:14px 0 6px;line-height:1.15;max-width:12ch}
+.offer-banner p{margin:0 0 18px;color:#FFDFAE;max-width:30ch}
+.offer-banner .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:relative;z-index:2}
+.code-chip{display:inline-flex;align-items:center;gap:9px;border:1.5px dashed var(--gold-2);border-radius:12px;padding:9px 14px;font-weight:700;letter-spacing:.06em;background:rgba(0,0,0,.18);color:#FFE9C9;min-height:2.75rem}
+.code-chip svg{width:16px;height:16px}
+.about-card{background:var(--paper);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.about-card img{width:100%;height:190px;object-fit:cover}
+.about-card .in{padding:24px 26px 26px}
+.about-card h3{margin:0 0 8px;font-size:1.55rem}
+.about-card h3 span{color:var(--maroon)}
+.about-card p{color:var(--muted);margin:0 0 16px}
+.stats{display:flex;gap:10px}
+.stat{flex:1;background:#FBEEDD;border-radius:14px;padding:12px 8px;text-align:center}
+.stat b{display:block;font-size:1.25rem;color:var(--maroon-d);font-family:"Playfair Display",serif}
+.stat span{font-size:.78rem;color:var(--muted);font-weight:600}
+
+/* ---------- Menu tools ---------- */
+.menu-tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:24px}
+.search-box{display:flex;align-items:center;gap:9px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 18px;flex:1;min-width:240px;max-width:420px}
+.search-box svg{width:18px;height:18px;color:var(--muted);flex:none}
+.search-box input{border:none;outline:none;background:transparent;font:inherit;flex:1;min-width:0;min-height:2.25rem}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 18px;font-weight:600;min-height:2.6rem}
+.pill.on{background:var(--maroon);border-color:var(--maroon);color:#FFF6E8}
+.empty-note{text-align:center;color:var(--muted);padding:44px 0;font-size:1.05rem}
+
+/* ---------- Steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px}
+.step .n{width:48px;height:48px;border-radius:14px;background:var(--maroon);color:var(--gold-2);display:grid;place-items:center;margin-bottom:14px}
+.step .n svg{width:24px;height:24px}
+.step h3{margin:0 0 6px;font-size:1.2rem}
+.step p{margin:0;color:var(--muted);font-size:.94rem}
+
+/* ---------- Reviews ---------- */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:flex;gap:15px}
+.avatar{width:54px;height:54px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:1.05rem;color:#FFF6E8;background:linear-gradient(145deg,var(--maroon-bright),var(--maroon-d))}
+.rev p{margin:0 0 8px;font-size:.96rem}
+.rev .who b{display:block}
+.rev .who span{color:var(--muted);font-size:.82rem}
+.rev .stars{color:var(--gold-2);letter-spacing:2px;font-size:.9rem}
+
+/* ---------- Footer ---------- */
+footer.site{background:var(--maroon-d);color:#F3DDBB;margin-top:20px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:34px;padding:54px 0 40px}
+footer.site h4{color:#FFF3DC;margin:0 0 14px;font-size:1.05rem;font-family:"Hind Siliguri",sans-serif}
+footer.site a{color:#F3DDBB;text-decoration:none;display:block;padding:5px 0}
+footer.site a:hover{color:var(--gold-2)}
+footer.site p{margin:0;color:#E4C896;font-size:.94rem}
+.foot-logo .en{color:#FFF3DC}
+.foot-logo .bn{color:#E4C896}
+.contact-line{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.contact-line svg{width:17px;height:17px;color:var(--gold-2);flex:none;margin-top:3px}
+.foot-bottom{border-top:1px solid rgba(255,220,150,.22);padding:16px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.88rem;color:#E4C896}
+
+/* ---------- Cart drawer / modal ---------- */
+.scrim{position:fixed;inset:0;background:rgba(46,20,5,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:80}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,100vw);background:var(--paper);z-index:90;transform:translateX(105%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s;display:flex;flex-direction:column;box-shadow:var(--shadow-lg)}
+.drawer.show{transform:none;visibility:visible;transition:transform .25s ease}
+.drawer header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer header h3{margin:0;font-size:1.3rem}
+.drawer .items{flex:1;overflow-y:auto;padding:14px 20px}
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.cart-item img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
+.cart-item .ci-body{flex:1;min-width:0}
+.cart-item b{font-size:.97rem}
+.cart-item .ci-price{color:var(--maroon);font-weight:700}
+.cart-item .stepper button{width:28px;height:28px;min-height:28px;font-size:.95rem}
+.cart-item .stepper .qty{min-width:24px}
+.ci-remove{border:none;background:none;color:var(--muted);font-size:.82rem;text-decoration:underline;padding:4px;min-height:2rem}
+.drawer .summary{border-top:1px solid var(--line);padding:16px 20px 20px;background:var(--cream)}
+.sum-row{display:flex;justify-content:space-between;padding:3px 0;font-size:.97rem}
+.sum-row.total{font-size:1.15rem;font-weight:700;color:var(--maroon-d);border-top:1px dashed var(--line);margin-top:8px;padding-top:10px}
+.promo-row{display:flex;gap:8px;margin:10px 0}
+.promo-row input{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;background:#fff;min-width:0;text-transform:uppercase}
+.promo-row button{border:1.5px solid var(--maroon);color:var(--maroon);background:transparent;border-radius:10px;padding:9px 16px;font-weight:700}
+.promo-msg{font-size:.85rem;color:var(--green);min-height:1.2em}
+.drawer .checkout-btn{width:100%;justify-content:center;margin-top:8px}
+.cart-empty{text-align:center;color:var(--muted);padding:52px 10px}
+.cart-empty svg{width:52px;height:52px;color:var(--line);margin:0 auto 12px}
+
+.modal{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:16px}
+.modal.show{display:grid}
+.modal .box{background:var(--paper);border-radius:24px;max-width:560px;width:100%;max-height:92dvh;overflow-y:auto;padding:28px;position:relative;box-shadow:var(--shadow-lg)}
+.modal h3{margin:0 0 4px;font-size:1.5rem}
+.modal .sub{color:var(--muted);margin:0 0 18px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:600;margin-bottom:6px;font-size:.94rem}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font:inherit;background:#fff;min-height:2.9rem}
+.field textarea{min-height:4.5rem;resize:vertical}
+.pay-opts{display:grid;gap:9px}
+.pay-opt{display:flex;gap:11px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;cursor:pointer;font-weight:600}
+.pay-opt:has(input:checked){border-color:var(--maroon);background:#FDF3E3}
+.pay-opt input{width:19px;height:19px;accent-color:var(--maroon)}
+.pay-opt small{display:block;color:var(--muted);font-weight:500}
+.modal .x{position:absolute;top:14px;right:14px}
+.slip{background:#fff;border:1.5px dashed var(--gold);border-radius:16px;padding:18px;margin:14px 0;font-size:.95rem}
+.slip h4{margin:0 0 8px;color:var(--maroon-d)}
+.slip .row{display:flex;justify-content:space-between;padding:2px 0}
+.slip .row.total{font-weight:700;border-top:1px dashed var(--line);margin-top:7px;padding-top:8px}
+.success-ic{width:66px;height:66px;border-radius:50%;background:#E5F3EA;color:var(--green);display:grid;place-items:center;margin-bottom:12px}
+.success-ic svg{width:34px;height:34px}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.modal-actions .btn{flex:1;justify-content:center}
+
+/* ---------- Toast + mobile bar ---------- */
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--maroon-d);color:#FFE9C9;padding:12px 22px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:120;box-shadow:var(--shadow-lg);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;background:var(--maroon);color:#FFF6E8;border-radius:16px;padding:12px 18px;display:none;align-items:center;justify-content:space-between;box-shadow:var(--shadow-lg);border:none;font:inherit;text-align:left;width:calc(100% - 24px)}
+.mobile-bar b{font-size:1.05rem}
+.mobile-bar .go{background:var(--gold-2);color:#3A2703;border-radius:10px;padding:8px 16px;font-weight:700}
+body.has-cart{padding-bottom:0}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1080px){
+  .pop-grid{grid-template-columns:repeat(3,1fr)}
+  .menu-grid{grid-template-columns:repeat(3,1fr)}
+  .cat-grid{grid-template-columns:repeat(4,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:860px){
+  nav.main{display:none}
+  nav.main.open{display:flex;position:absolute;top:100%;left:12px;right:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;flex-direction:column;padding:10px;box-shadow:var(--shadow-lg)}
+  nav.main.open a{padding:12px 14px}
+  .burger-btn{display:grid}
+  .header-order{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .split{grid-template-columns:1fr}
+  .steps,.rev-grid{grid-template-columns:1fr}
+  .offer-banner::after{width:190px;height:190px;right:-56px;opacity:.9}
+  section{padding:48px 0}
+}
+@media(max-width:620px){
+  .pop-grid,.menu-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .cat-grid{grid-template-columns:repeat(3,1fr);gap:10px}
+  .dish .body{padding:11px 12px 13px}
+  .dish h3{font-size:.97rem}
+  .add-btn{padding:8px 13px}
+  .foot-grid{grid-template-columns:1fr;gap:24px;padding:40px 0 28px}
+  .trust{margin-right:12px;padding-right:12px}
+  .off-seal{width:96px;height:96px;top:-16px}
+  .off-seal b{font-size:1.25rem}
+  .rate-card{left:8px;bottom:12px;padding:9px 13px}
+  .mobile-bar.show{display:flex}
+  body.has-cart{padding-bottom:84px}
+  .hero{padding-top:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= Header ================= -->
+<header class="site">
+  <div class="wrap header-in">
+    <a class="logo" href="#top" aria-label="SwadTap home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+      </span>
+      <span class="logo-text">
+        <span class="en">SWAD<span>TAP</span></span><br />
+        <span class="bn">স্বাদট্যাপ • Taste at a Tap</span>
+      </span>
+    </a>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <a href="#top" class="active">Home</a>
+      <a href="#menu">Our Menu</a>
+      <a href="#offers">Offers</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      <button class="icon-btn" id="cartBtn" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        <span class="cart-count" id="cartCount" hidden>0</span>
+      </button>
+      <a class="btn btn-maroon header-order" href="#menu">Order Now
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <button class="icon-btn burger-btn" id="burgerBtn" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- ================= Hero ================= -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+        Premium Restaurant — Dhaka
+      </span>
+      <h1>Delicious Food<br /><span class="gold">Better Mood</span></h1>
+      <div class="bn-line">স্বাদ এখন এক ট্যাপেই — পছন্দের খাবার অর্ডার করুন ঘরে বসে।</div>
+      <p class="lead">Indulge in the rich taste of authentic Bangladeshi cuisine — kacchi, biryani, kala bhuna and more — crafted with love and delivered hot to your door.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-maroon" href="#menu">Order Now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a class="btn btn-outline" href="#popular">Popular Dishes</a>
+      </div>
+      <div class="trust-row">
+        <div class="trust">
+          <span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg></span>
+          <span><b>Fast Delivery</b><span>Within 30 Min</span></span>
+        </div>
+        <div class="trust">
+          <span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span><b>100% Fresh</b><span>&amp; Hygienic</span></span>
+        </div>
+        <div class="trust">
+          <span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+          <span><b>Open Daily</b><span>10 AM – 11 PM</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="frame"><img src="assets/kacchi.jpg" alt="Steaming mutton kacchi biryani in a brass handi at SwadTap" /></div>
+      <div class="off-seal" aria-hidden="true"><div><span>Up to</span><br /><b>30% OFF</b></div></div>
+      <div class="rate-card">
+        <div><span class="stars" aria-hidden="true">★★★★★</span><br /><b>4.9 / 5</b></div>
+        <span>2,400+ happy<br />food lovers</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Info strip ================= -->
+<div class="strip">
+  <div class="wrap strip-in">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11"/><path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg> Free delivery on orders over ৳500</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg> Cash on Delivery &amp; bKash accepted</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Hotline: +880 1234-567890</span>
+  </div>
+</div>
+
+<!-- ================= Categories ================= -->
+<section id="categories" style="padding-bottom:30px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">Our Food Categories</div>
+      <h2>Explore Our Menu</h2>
+      <p>একটা ট্যাপেই বেছে নিন আপনার পছন্দের ক্যাটাগরি — বাঙালি, বিরিয়ানি, চাইনিজ, ফাস্ট ফুড আর মিষ্টি।</p>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+</section>
+
+<!-- ================= Popular ================= -->
+<section id="popular" style="padding-top:26px">
+  <div class="wrap">
+    <div style="display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px">
+      <div>
+        <h2 style="margin:0;font-size:clamp(1.8rem,3.4vw,2.3rem)">Popular Dishes</h2>
+        <p style="margin:4px 0 0;color:var(--muted)">Our customers' favorite picks — সবচেয়ে বেশি অর্ডার হওয়া খাবার</p>
+      </div>
+      <a class="btn btn-maroon" href="#menu" style="min-height:2.7rem;padding:9px 20px">View Full Menu
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="pop-grid" id="popGrid"></div>
+  </div>
+</section>
+
+<!-- ================= Offer + About ================= -->
+<section id="offers" style="padding-top:10px">
+  <div class="wrap">
+    <div class="split">
+      <div class="offer-banner">
+        <span class="tag">✦ Special Offer</span>
+        <h3>Get 25% OFF on Your First Order</h3>
+        <p>প্রথম অর্ডারে কোডটি ব্যবহার করুন — কার্টে গিয়ে কোড বসালেই ছাড় পেয়ে যাবেন।</p>
+        <div class="row">
+          <button class="code-chip" id="copyCodeBtn" aria-label="Copy promo code SWAD25">
+            SWAD25
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          </button>
+          <a class="btn btn-gold" href="#menu" style="min-height:2.75rem">Order Now</a>
+        </div>
+      </div>
+      <div class="about-card" id="about">
+        <img src="assets/interior.jpg" alt="Warm dining hall inside the SwadTap restaurant" />
+        <div class="in">
+          <h3>About <span>SwadTap</span></h3>
+          <p>We bring you the best dining experience with a focus on taste, quality and hygiene. Enjoy your favorite food, anytime, anywhere — dine in with family or order in one tap.</p>
+          <div class="stats">
+            <div class="stat"><b>13</b><span>Demo Dishes</span></div>
+            <div class="stat"><b>7</b><span>Categories</span></div>
+            <div class="stat"><b>25%</b><span>Off 1st Order</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Full menu ================= -->
+<section id="menu" style="padding-top:16px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">Order Online</div>
+      <h2>Our Full Menu</h2>
+      <p>পছন্দের খাবার কার্টে যোগ করুন, তারপর চেকআউটে নাম-ঠিকানা দিলেই অর্ডার তৈরি।</p>
+    </div>
+    <div class="menu-tools">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="menuSearch" placeholder="Search dishes… যেমন: kacchi, burger" aria-label="Search dishes" />
+      </div>
+      <div class="pills" id="filterPills"></div>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+    <p class="empty-note" id="emptyNote" hidden>কোনো খাবার পাওয়া যায়নি — অন্য নামে খুঁজে দেখুন।</p>
+  </div>
+</section>
+
+<!-- ================= How it works ================= -->
+<section style="padding-top:6px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">Easy Ordering</div>
+      <h2>Order in 3 Simple Steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>
+        <h3>1. Choose Your Food</h3>
+        <p>মেনু থেকে পছন্দের খাবার বেছে নিন — ক্যাটাগরি বা সার্চ দিয়ে সহজেই খুঁজে পাবেন।</p>
+      </div>
+      <div class="step">
+        <span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span>
+        <h3>2. Add to Cart</h3>
+        <p>Add বাটনে ট্যাপ করে কার্টে যোগ করুন, পরিমাণ বাড়ান-কমান, চাইলে প্রোমো কোড বসান।</p>
+      </div>
+      <div class="step">
+        <span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <h3>3. Checkout &amp; Enjoy</h3>
+        <p>নাম, ফোন আর ঠিকানা দিয়ে অর্ডার করুন — অর্ডার স্লিপ পেয়ে যাবেন, খাবার পৌঁছে যাবে ৩০ মিনিটে।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Reviews ================= -->
+<section id="reviews" style="padding-top:6px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">What Our Customers Say</div>
+      <h2>Happy Customers</h2>
+    </div>
+    <div class="rev-grid">
+      <div class="rev">
+        <span class="avatar">SR</span>
+        <div>
+          <p>"Amazing food! The kacchi was absolutely delicious. Highly recommended!"</p>
+          <div class="who"><b>Sadia Rahman</b><span>Dhanmondi</span></div>
+          <div class="stars" aria-label="5 star rating">★★★★★</div>
+        </div>
+      </div>
+      <div class="rev">
+        <span class="avatar">TH</span>
+        <div>
+          <p>"Fast delivery and great taste. খাবারটা গরম গরম পৌঁছেছে। Will order again!"</p>
+          <div class="who"><b>Tanvir Hasan</b><span>Uttara</span></div>
+          <div class="stars" aria-label="5 star rating">★★★★★</div>
+        </div>
+      </div>
+      <div class="rev">
+        <span class="avatar">AA</span>
+        <div>
+          <p>"One of the best restaurants in town. The kala bhuna is a must-try. Keep it up!"</p>
+          <div class="who"><b>Ayesha Akter</b><span>Mirpur</span></div>
+          <div class="stars" aria-label="5 star rating">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= Footer ================= -->
+<footer class="site" id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo foot-logo" href="#top" style="margin-bottom:14px">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+          </span>
+          <span class="logo-text">
+            <span class="en">SWAD<span style="color:var(--gold-2)">TAP</span></span><br />
+            <span class="bn">স্বাদট্যাপ • Taste at a Tap</span>
+          </span>
+        </a>
+        <p>Good food brings people together. Let's share happiness — one tap, one delicious meal at a time.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#top">Home</a>
+        <a href="#menu">Our Menu</a>
+        <a href="#offers">Offers</a>
+        <a href="#about">About Us</a>
+        <a href="#reviews">Reviews</a>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <a href="#menu" data-cat-link="bangladeshi">Bangladeshi Cuisine</a>
+        <a href="#menu" data-cat-link="biryani">Biryani</a>
+        <a href="#menu" data-cat-link="chinese">Chinese Food</a>
+        <a href="#menu" data-cat-link="pizza">Pizza</a>
+        <a href="#menu" data-cat-link="desserts">Desserts</a>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+880 1234-567890<br />+880 1987-654321</span>
+        </div>
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          <span>hello@swadtap.com</span>
+        </div>
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>House 12, Road 5, Dhanmondi<br />Dhaka-1205, Bangladesh</span>
+        </div>
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span>Open Daily: 10:00 AM – 11:00 PM</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 SwadTap (স্বাদট্যাপ). All Rights Reserved.</span>
+      <span>Privacy Policy &nbsp;|&nbsp; Terms &amp; Conditions &nbsp;|&nbsp; FAQ</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= Cart drawer ================= -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+  <header>
+    <h3>Your Cart <span style="color:var(--gold);font-size:1rem" id="drawerCount"></span></h3>
+    <button class="icon-btn" id="closeCart" aria-label="Close cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </header>
+  <div class="items" id="cartItems"></div>
+  <div class="summary" id="cartSummary" hidden>
+    <div class="promo-row">
+      <input type="text" id="promoInput" placeholder="Promo code (SWAD25)" aria-label="Promo code" />
+      <button id="applyPromo">Apply</button>
+    </div>
+    <div class="promo-msg" id="promoMsg"></div>
+    <div class="sum-row"><span>Subtotal</span><span id="sumSub">৳0</span></div>
+    <div class="sum-row" id="discountRow" hidden><span>Discount (SWAD25)</span><span id="sumDisc" style="color:var(--green)">−৳0</span></div>
+    <div class="sum-row"><span>Delivery fee</span><span id="sumDel">৳60</span></div>
+    <div class="sum-row total"><span>Total</span><span id="sumTotal">৳0</span></div>
+    <button class="btn btn-maroon checkout-btn" id="checkoutBtn">Checkout — অর্ডার করুন
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </button>
+  </div>
+</aside>
+
+<!-- ================= Checkout modal ================= -->
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+  <div class="box">
+    <button class="icon-btn x" data-close-modal aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div id="checkoutFormView">
+      <h3 id="coTitle">Checkout</h3>
+      <p class="sub">ডেলিভারির তথ্য দিন — পেমেন্ট খাবার পৌঁছালে বা bKash-এ।</p>
+      <form id="checkoutForm">
+        <div class="field">
+          <label for="coName">Your Name / আপনার নাম *</label>
+          <input id="coName" required autocomplete="name" placeholder="e.g. Jubayar Ahmed" />
+        </div>
+        <div class="field">
+          <label for="coPhone">Phone / মোবাইল নম্বর *</label>
+          <input id="coPhone" required type="tel" autocomplete="tel" placeholder="01XXXXXXXXX" pattern="[0-9+\- ]{11,15}" />
+        </div>
+        <div class="field">
+          <label for="coAddress">Delivery Address / ঠিকানা *</label>
+          <textarea id="coAddress" required placeholder="House, Road, Area, Dhaka"></textarea>
+        </div>
+        <div class="field">
+          <label>Payment Method / পেমেন্ট</label>
+          <div class="pay-opts">
+            <label class="pay-opt"><input type="radio" name="pay" value="Cash on Delivery" checked /><span>Cash on Delivery<small>খাবার হাতে পেয়ে টাকা দিন</small></span></label>
+            <label class="pay-opt"><input type="radio" name="pay" value="bKash" /><span>bKash<small>অর্ডারের পর আমাদের নম্বরে সেন্ড মানি করুন</small></span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="coNote">Note (optional) / বিশেষ নির্দেশনা</label>
+          <input id="coNote" placeholder="e.g. ঝাল কম দেবেন" />
+        </div>
+        <div class="sum-row total" style="border:none;margin:6px 0 12px"><span>Total to Pay</span><span id="coTotal">৳0</span></div>
+        <button type="submit" class="btn btn-maroon" style="width:100%;justify-content:center">Place Order — অর্ডার নিশ্চিত করুন</button>
+      </form>
+    </div>
+    <div id="orderDoneView" hidden>
+      <span class="success-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <h3>Order Placed! 🎉</h3>
+      <p class="sub">আপনার অর্ডারটি তৈরি হয়ে গেছে। নিচের স্লিপটি সংরক্ষণ করুন — আমাদের টিম ফোনে নিশ্চিত করবে, খাবার পৌঁছাবে আনুমানিক ৩০ মিনিটে।</p>
+      <div class="slip" id="orderSlip"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="downloadSlipBtn">⬇ Download Slip</button>
+        <button class="btn btn-outline" id="copySlipBtn">Copy Slip</button>
+        <button class="btn btn-maroon" data-close-modal>Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile cart bar -->
+<button class="mobile-bar" id="mobileBar">
+  <span><b id="mobileBarText">0 items • ৳0</b><br /><small>Tap to review your cart</small></span>
+  <span class="go">View Cart →</span>
+</button>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ================= Demo menu data — replace with real menu anytime ================= */
+var CATEGORIES = [
+  {id:'bangladeshi', en:'Bangladeshi', bn:'বাঙালি খাবার', img:'assets/beef-bhuna.jpg'},
+  {id:'biryani', en:'Biryani', bn:'বিরিয়ানি', img:'assets/kacchi.jpg'},
+  {id:'chinese', en:'Chinese Food', bn:'চাইনিজ', img:'assets/chowmein.jpg'},
+  {id:'fastfood', en:'Fast Food', bn:'ফাস্ট ফুড', img:'assets/burger.jpg'},
+  {id:'pizza', en:'Pizza', bn:'পিৎজা', img:'assets/pizza.jpg'},
+  {id:'drinks', en:'Drinks', bn:'পানীয়', img:'assets/drinks.jpg'},
+  {id:'desserts', en:'Desserts', bn:'মিষ্টি ও ডেজার্ট', img:'assets/sundae.jpg'}
+];
+var MENU = [
+  {id:'chicken-biryani', name:'Chicken Biryani', bn:'চিকেন বিরিয়ানি', cat:'biryani', price:220, old:280, rating:4.9, time:'25-30 min', img:'assets/chicken-biryani.jpg', desc:'Fragrant basmati rice layered with tender chicken, aloo & our secret biryani masala.', badge:'Bestseller', popular:true},
+  {id:'mutton-kacchi', name:'Mutton Kacchi Biryani', bn:'মাটন কাচ্চি', cat:'biryani', price:380, old:450, rating:5.0, time:'30-40 min', img:'assets/kacchi.jpg', desc:'Dhaka-style dum kacchi — soft mutton, saffron rice, aloo bukhara & boiled egg.', badge:'Chef Special', popular:false},
+  {id:'beef-kala-bhuna', name:'Beef Kala Bhuna', bn:'গরুর কালা ভুনা', cat:'bangladeshi', price:320, old:0, rating:4.9, time:'20-25 min', img:'assets/beef-bhuna.jpg', desc:'Chattogram-style slow-cooked beef in dark roasted spices — rich, smoky, unforgettable.', badge:'Must Try', popular:true},
+  {id:'beef-tehari', name:'Beef Tehari', bn:'গরুর তেহারি', cat:'biryani', price:260, old:0, rating:4.8, time:'25-30 min', img:'assets/tehari.jpg', desc:'Old Dhaka tehari with mustard oil, green chili & juicy beef chunks.', badge:'', popular:false},
+  {id:'morog-polao', name:'Morog Polao', bn:'মোরগ পোলাও', cat:'bangladeshi', price:240, old:0, rating:4.8, time:'25-30 min', img:'assets/hero-biryani.jpg', desc:'Classic wedding-style morog polao with raita — ghee rice & roasted chicken.', badge:'', popular:false},
+  {id:'chicken-fried-rice', name:'Chicken Fried Rice', bn:'চিকেন ফ্রাইড রাইস', cat:'chinese', price:180, old:220, rating:4.7, time:'15-20 min', img:'assets/fried-rice.jpg', desc:'Wok-tossed rice with chicken, egg & crunchy vegetables.', badge:'', popular:true},
+  {id:'chicken-chowmein', name:'Chicken Chowmein', bn:'চিকেন চাউমিন', cat:'chinese', price:190, old:0, rating:4.7, time:'15-20 min', img:'assets/chowmein.jpg', desc:'Smoky stir-fried noodles with chicken strips & garden vegetables.', badge:'', popular:false},
+  {id:'beef-burger', name:'Beef Burger', bn:'বিফ বার্গার', cat:'fastfood', price:150, old:200, rating:4.8, time:'10-15 min', img:'assets/burger.jpg', desc:'Juicy grilled beef patty, melted cheese, fresh veggies & house sauce in a toasted bun.', badge:'Popular', popular:true},
+  {id:'crispy-chicken', name:'Crispy Fried Chicken (2 pc)', bn:'ক্রিসপি ফ্রাইড চিকেন', cat:'fastfood', price:210, old:0, rating:4.8, time:'15-20 min', img:'assets/fried-chicken.jpg', desc:'Golden, crunchy & juicy inside — served with fries & dip.', badge:'', popular:false},
+  {id:'pizza-margherita', name:'Pizza Margherita', bn:'পিৎজা মার্গেরিটা', cat:'pizza', price:350, old:420, rating:4.9, time:'20-25 min', img:'assets/pizza.jpg', desc:'Wood-fired crust, rich tomato sauce, mozzarella & fresh basil. 10 inch.', badge:'Popular', popular:true},
+  {id:'fresh-juice', name:'Fresh Fruit Juice', bn:'ফ্রেশ ফলের জুস', cat:'drinks', price:90, old:0, rating:4.6, time:'5-10 min', img:'assets/drinks.jpg', desc:'Seasonal fresh-pressed juice — no added sugar, made to order.', badge:'', popular:false},
+  {id:'royal-faluda', name:'Royal Faluda', bn:'রয়েল ফালুদা', cat:'desserts', price:130, old:160, rating:4.9, time:'10 min', img:'assets/faluda.jpg', desc:'Layers of rose syrup, vermicelli, basil seeds, jelly & ice cream.', badge:'', popular:false},
+  {id:'ice-cream-sundae', name:'Ice Cream Sundae', bn:'আইসক্রিম সানডে', cat:'desserts', price:150, old:0, rating:4.7, time:'5-10 min', img:'assets/sundae.jpg', desc:'Vanilla scoops with chocolate sauce, nuts, sprinkles & a cherry on top.', badge:'', popular:false}
+];
+
+/* ================= State ================= */
+var cart = {}; /* id -> qty */
+var favs = {};
+var activeCat = 'all';
+var promoApplied = false;
+var lastOrderText = '';
+var DELIVERY_FEE = 60, FREE_OVER = 500;
+
+function byId(id){ return document.getElementById(id); }
+function money(n){ return '৳' + n.toLocaleString('en-IN'); }
+function dishById(id){ for (var i=0;i<MENU.length;i++) if (MENU[i].id===id) return MENU[i]; return null; }
+function cartCount(){ var n=0; for (var k in cart) n+=cart[k]; return n; }
+function cartSubtotal(){ var s=0; for (var k in cart){ var d=dishById(k); if(d) s+=d.price*cart[k]; } return s; }
+function discount(){ return promoApplied ? Math.round(cartSubtotal()*0.25) : 0; }
+function deliveryFee(){ var s=cartSubtotal(); return (s===0 || s>=FREE_OVER) ? 0 : DELIVERY_FEE; }
+function cartTotal(){ return cartSubtotal() - discount() + deliveryFee(); }
+
+var toastTimer=null;
+function toast(msg){
+  var t=byId('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove('show'); },2200);
+}
+
+/* ================= Rendering ================= */
+var heartSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+var plusSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+
+function dishCard(d){
+  var inCart = cart[d.id] || 0;
+  var action = inCart===0
+    ? '<button class="add-btn" data-add="'+d.id+'">Add '+plusSVG+'</button>'
+    : '<span class="stepper"><button data-dec="'+d.id+'" aria-label="Decrease quantity">−</button><span class="qty">'+inCart+'</span><button data-inc="'+d.id+'" aria-label="Increase quantity">+</button></span>';
+  var badge = d.badge ? '<span class="badge'+(d.badge==='Must Try'?' hot':'')+'">'+d.badge+'</span>' : '';
+  var old = d.old ? '<small>'+money(d.old)+'</small>' : '';
+  return '<article class="dish">'
+    + '<div class="ph"><img src="'+d.img+'" alt="'+d.name+' — '+d.bn+'" loading="lazy" />'+badge
+    + '<button class="fav'+(favs[d.id]?' on':'')+'" data-fav="'+d.id+'" aria-label="Save '+d.name+' to favorites">'+heartSVG+'</button></div>'
+    + '<div class="body"><h3>'+d.name+'</h3><div class="bn-name">'+d.bn+'</div>'
+    + '<p class="desc">'+d.desc+'</p>'
+    + '<div class="meta"><span class="star">★</span> '+d.rating+' &nbsp;•&nbsp; '+d.time+'</div>'
+    + '<div class="foot"><span class="price">'+old+money(d.price)+'</span>'+action+'</div>'
+    + '</div></article>';
+}
+
+function renderPopular(){
+  byId('popGrid').innerHTML = MENU.filter(function(d){return d.popular;}).map(dishCard).join('');
+}
+function renderMenu(){
+  var q = byId('menuSearch').value.trim().toLowerCase();
+  var list = MENU.filter(function(d){
+    var okCat = activeCat==='all' || d.cat===activeCat;
+    var okQ = !q || (d.name+' '+d.bn+' '+d.desc).toLowerCase().indexOf(q)>-1;
+    return okCat && okQ;
+  });
+  byId('menuGrid').innerHTML = list.map(dishCard).join('');
+  byId('emptyNote').hidden = list.length>0;
+}
+function renderCats(){
+  byId('catGrid').innerHTML = CATEGORIES.map(function(c){
+    var n = MENU.filter(function(d){return d.cat===c.id;}).length;
+    return '<button class="cat-card'+(activeCat===c.id?' selected':'')+'" data-cat="'+c.id+'">'
+      + '<img src="'+c.img+'" alt="'+c.en+' dishes" loading="lazy" /><b>'+c.en+'</b><span>'+c.bn+' • '+n+' item'+(n===1?'':'s')+'</span></button>';
+  }).join('');
+}
+function renderPills(){
+  var all = [{id:'all', en:'All Items'}].concat(CATEGORIES);
+  byId('filterPills').innerHTML = all.map(function(c){
+    return '<button class="pill'+(activeCat===c.id?' on':'')+'" data-cat="'+c.id+'">'+c.en+'</button>';
+  }).join('');
+}
+function renderAll(){ renderCats(); renderPills(); renderPopular(); renderMenu(); renderCart(); }
+
+function renderCart(){
+  var n = cartCount();
+  var cc = byId('cartCount');
+  cc.hidden = n===0; cc.textContent = n;
+  byId('drawerCount').textContent = n ? '• '+n+' item'+(n>1?'s':'') : '';
+  var box = byId('cartItems');
+  if (n===0){
+    box.innerHTML = '<div class="cart-empty">'
+      + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>'
+      + '<p><b>Your cart is empty</b><br />মেনু থেকে পছন্দের খাবার যোগ করুন।</p></div>';
+    byId('cartSummary').hidden = true;
+  } else {
+    var html='';
+    for (var id in cart){
+      var d = dishById(id); if(!d) continue;
+      html += '<div class="cart-item"><img src="'+d.img+'" alt="'+d.name+'" />'
+        + '<div class="ci-body"><b>'+d.name+'</b><br /><span class="ci-price">'+money(d.price)+' × '+cart[id]+' = '+money(d.price*cart[id])+'</span><br />'
+        + '<span class="stepper" style="margin-top:7px"><button data-dec="'+id+'" aria-label="Decrease">−</button><span class="qty">'+cart[id]+'</span><button data-inc="'+id+'" aria-label="Increase">+</button></span> '
+        + '<button class="ci-remove" data-remove="'+id+'">Remove</button></div></div>';
+    }
+    box.innerHTML = html;
+    byId('cartSummary').hidden = false;
+    byId('sumSub').textContent = money(cartSubtotal());
+    byId('discountRow').hidden = !promoApplied;
+    byId('sumDisc').textContent = '−'+money(discount());
+    byId('sumDel').textContent = deliveryFee()===0 ? 'FREE' : money(deliveryFee());
+    byId('sumTotal').textContent = money(cartTotal());
+  }
+  var bar = byId('mobileBar');
+  if (n>0 && !byId('cartDrawer').classList.contains('show')){
+    bar.classList.add('show'); document.body.classList.add('has-cart');
+    byId('mobileBarText').textContent = n+' item'+(n>1?'s':'')+' • '+money(cartTotal());
+  } else {
+    bar.classList.remove('show'); document.body.classList.remove('has-cart');
+  }
+}
+
+/* ================= Cart actions ================= */
+function setQty(id, qty){
+  if (qty<=0) delete cart[id]; else cart[id]=qty;
+  renderPopular(); renderMenu(); renderCart();
+}
+document.addEventListener('click', function(e){
+  var t = e.target.closest('[data-add],[data-inc],[data-dec],[data-remove],[data-fav],[data-cat]');
+  if (!t) return;
+  if (t.dataset.add){ setQty(t.dataset.add, (cart[t.dataset.add]||0)+1); var d=dishById(t.dataset.add); toast('Added: '+d.name+' — কার্টে যোগ হয়েছে'); }
+  else if (t.dataset.inc){ setQty(t.dataset.inc, (cart[t.dataset.inc]||0)+1); }
+  else if (t.dataset.dec){ setQty(t.dataset.dec, (cart[t.dataset.dec]||0)-1); }
+  else if (t.dataset.remove){ setQty(t.dataset.remove, 0); }
+  else if (t.dataset.fav){ var id=t.dataset.fav; favs[id]=!favs[id]; renderPopular(); renderMenu(); }
+  else if (t.dataset.cat){
+    activeCat = (activeCat===t.dataset.cat && t.classList.contains('cat-card')) ? 'all' : t.dataset.cat;
+    renderCats(); renderPills(); renderMenu();
+    document.getElementById('menu').scrollIntoView({behavior:'smooth'});
+  }
+});
+byId('menuSearch').addEventListener('input', renderMenu);
+
+/* Drawer open/close */
+function openCart(){ byId('cartDrawer').classList.add('show'); byId('scrim').classList.add('show'); renderCart(); }
+function closeCart(){ byId('cartDrawer').classList.remove('show'); byId('scrim').classList.remove('show'); renderCart(); }
+byId('cartBtn').addEventListener('click', openCart);
+byId('mobileBar').addEventListener('click', openCart);
+byId('closeCart').addEventListener('click', closeCart);
+byId('scrim').addEventListener('click', closeCart);
+
+/* Promo */
+byId('applyPromo').addEventListener('click', function(){
+  var code = byId('promoInput').value.trim().toUpperCase();
+  if (code==='SWAD25'){ promoApplied=true; byId('promoMsg').textContent='✓ SWAD25 applied — 25% off!'; }
+  else { promoApplied=false; byId('promoMsg').textContent='Code not recognized. Try SWAD25.'; byId('promoMsg').style.color='var(--maroon-bright)'; setTimeout(function(){byId('promoMsg').style.color='var(--green)';},10); }
+  renderCart();
+});
+byId('copyCodeBtn').addEventListener('click', function(){
+  if (navigator.clipboard) navigator.clipboard.writeText('SWAD25');
+  toast('Promo code SWAD25 copied — কার্টে বসিয়ে দিন');
+});
+
+/* Nav / header */
+byId('burgerBtn').addEventListener('click', function(){ byId('mainNav').classList.toggle('open'); });
+byId('mainNav').addEventListener('click', function(e){ if (e.target.tagName==='A') byId('mainNav').classList.remove('open'); });
+byId('searchBtn').addEventListener('click', function(){
+  document.getElementById('menu').scrollIntoView({behavior:'smooth'});
+  setTimeout(function(){ byId('menuSearch').focus(); }, 450);
+});
+document.querySelectorAll('[data-cat-link]').forEach(function(a){
+  a.addEventListener('click', function(){ activeCat=a.dataset.catLink; renderCats(); renderPills(); renderMenu(); });
+});
+
+/* ================= Checkout ================= */
+function openModal(){ byId('checkoutModal').classList.add('show'); }
+function closeModal(){ byId('checkoutModal').classList.remove('show'); }
+document.querySelectorAll('[data-close-modal]').forEach(function(b){ b.addEventListener('click', closeModal); });
+byId('checkoutBtn').addEventListener('click', function(){
+  closeCart();
+  byId('checkoutFormView').hidden = false;
+  byId('orderDoneView').hidden = true;
+  byId('coTotal').textContent = money(cartTotal());
+  openModal();
+});
+
+byId('checkoutForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = byId('coName').value.trim();
+  var phone = byId('coPhone').value.trim();
+  var addr = byId('coAddress').value.trim();
+  var pay = document.querySelector('input[name="pay"]:checked').value;
+  var note = byId('coNote').value.trim();
+  var orderNo = 'ST-' + Date.now().toString().slice(-6);
+  var lines = [], slipRows = '';
+  for (var id in cart){
+    var d = dishById(id); if(!d) continue;
+    lines.push(d.name+' x'+cart[id]+' — '+money(d.price*cart[id]));
+    slipRows += '<div class="row"><span>'+d.name+' × '+cart[id]+'</span><span>'+money(d.price*cart[id])+'</span></div>';
+  }
+  slipRows += '<div class="row"><span>Subtotal</span><span>'+money(cartSubtotal())+'</span></div>';
+  if (promoApplied) slipRows += '<div class="row"><span>Discount (SWAD25)</span><span>−'+money(discount())+'</span></div>';
+  slipRows += '<div class="row"><span>Delivery</span><span>'+(deliveryFee()===0?'FREE':money(deliveryFee()))+'</span></div>';
+  slipRows += '<div class="row total"><span>Total ('+pay+')</span><span>'+money(cartTotal())+'</span></div>';
+  byId('orderSlip').innerHTML = '<h4>Order '+orderNo+' — SwadTap (স্বাদট্যাপ)</h4>'
+    + '<div class="row"><span>Name</span><span>'+name+'</span></div>'
+    + '<div class="row"><span>Phone</span><span>'+phone+'</span></div>'
+    + '<div class="row"><span>Address</span><span style="text-align:right;max-width:60%">'+addr+'</span></div>'
+    + '<hr style="border:none;border-top:1px dashed var(--line)" />' + slipRows
+    + (note ? '<div class="row"><span>Note</span><span>'+note+'</span></div>' : '');
+  lastOrderText = 'SwadTap Order '+orderNo+'\nName: '+name+'\nPhone: '+phone+'\nAddress: '+addr+'\n---\n'
+    + lines.join('\n') + '\n---\nSubtotal: '+money(cartSubtotal())
+    + (promoApplied ? '\nDiscount (SWAD25): -'+money(discount()) : '')
+    + '\nDelivery: '+(deliveryFee()===0?'FREE':money(deliveryFee()))
+    + '\nTotal: '+money(cartTotal())+' ('+pay+')' + (note ? '\nNote: '+note : '');
+  byId('checkoutFormView').hidden = true;
+  byId('orderDoneView').hidden = false;
+  cart = {}; promoApplied = false; byId('promoInput').value=''; byId('promoMsg').textContent='';
+  renderPopular(); renderMenu(); renderCart();
+  e.target.reset();
+});
+byId('downloadSlipBtn').addEventListener('click', function(){
+  var blob = new Blob([lastOrderText], {type:'text/plain'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'swadtap-order.txt'; a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+});
+byId('copySlipBtn').addEventListener('click', function(){
+  if (navigator.clipboard) navigator.clipboard.writeText(lastOrderText);
+  toast('Order slip copied');
+});
+document.addEventListener('keydown', function(e){
+  if (e.key==='Escape'){ closeCart(); closeModal(); }
+});
+
+renderAll();
+</script>
+</body>
+</html>
